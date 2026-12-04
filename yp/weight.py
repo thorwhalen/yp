@@ -39,11 +39,17 @@ LICENSE_CLASSIFIER = "License :: "
 #: A wheel with no platform tag: ``-none-any.whl`` (``py3-none-any``, ``py2.py3-none-any``...).
 PURE_WHEEL = re.compile(r"-none-any\.whl$")
 
-FetchJson = Callable[[str], dict]  # project name -> PyPI JSON document; raises on failure
-Resolve = Callable[[str], "list[str] | None"]  # requirement -> resolved names (itself included), or None
+FetchJson = Callable[
+    [str], dict
+]  # project name -> PyPI JSON document; raises on failure
+Resolve = Callable[
+    [str], "list[str] | None"
+]  # requirement -> resolved names (itself included), or None
 
 
-def uv_resolve(requirement: str, *, timeout: float = RESOLVE_TIMEOUT_S) -> list[str] | None:
+def uv_resolve(
+    requirement: str, *, timeout: float = RESOLVE_TIMEOUT_S
+) -> list[str] | None:
     """Names in the resolved set of ``requirement`` (``uv pip compile``), or None.
 
     Runs without the user's uv config and ``UV_CONSTRAINT``, so local pins don't skew the answer.
@@ -53,8 +59,22 @@ def uv_resolve(requirement: str, *, timeout: float = RESOLVE_TIMEOUT_S) -> list[
     env = {k: v for k, v in os.environ.items() if k != "UV_CONSTRAINT"}
     try:
         out = subprocess.run(
-            ["uv", "pip", "compile", "-", "--no-config", "--no-header", "--no-annotate", "-q"],
-            input=requirement, capture_output=True, text=True, check=True, timeout=timeout, env=env,
+            [
+                "uv",
+                "pip",
+                "compile",
+                "-",
+                "--no-config",
+                "--no-header",
+                "--no-annotate",
+                "-q",
+            ],
+            input=requirement,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=timeout,
+            env=env,
         ).stdout
     except (subprocess.SubprocessError, OSError):
         return None
@@ -82,11 +102,17 @@ def pypi_licence(info: Mapping) -> str:
     lic = (info.get("license") or "").strip()
     if lic and "\n" not in lic and len(lic) <= 60:
         return lic
-    classes = [c.split(" :: ")[-1] for c in info.get("classifiers") or [] if c.startswith(LICENSE_CLASSIFIER)]
+    classes = [
+        c.split(" :: ")[-1]
+        for c in info.get("classifiers") or []
+        if c.startswith(LICENSE_CLASSIFIER)
+    ]
     return ", ".join(classes) or ("see LICENSE (long text)" if lic else "unknown")
 
 
-def project_weight(name: str, *, fetch: FetchJson = pypi_project_json, resolve: Resolve = uv_resolve) -> dict:
+def project_weight(
+    name: str, *, fetch: FetchJson = pypi_project_json, resolve: Resolve = uv_resolve
+) -> dict:
     """What depending on PyPI project ``name`` would weigh.
 
     Keys: ``name`` (as given), ``version``, ``licence``, ``direct`` (canonical names),
@@ -97,7 +123,10 @@ def project_weight(name: str, *, fetch: FetchJson = pypi_project_json, resolve: 
     """
     try:
         data = fetch(name)
-    except (OSError, ValueError) as e:  # requests' errors are OSErrors; bad JSON is a ValueError
+    except (
+        OSError,
+        ValueError,
+    ) as e:  # requests' errors are OSErrors; bad JSON is a ValueError
         return {"name": name, "error": f"PyPI: {e}"}
     if not isinstance(data, Mapping):
         return {"name": name, "error": "PyPI: unexpected response"}
@@ -108,9 +137,17 @@ def project_weight(name: str, *, fetch: FetchJson = pypi_project_json, resolve: 
     me = canonicalize_name(name)
     if resolved is not None and me not in {canonicalize_name(n) for n in resolved}:
         resolved = None  # a resolved set contains the package itself; otherwise it was not really measured
-    transitive = None if resolved is None else sorted({str(canonicalize_name(n)) for n in resolved} - {me})
+    transitive = (
+        None
+        if resolved is None
+        else sorted({str(canonicalize_name(n)) for n in resolved} - {me})
+    )
     pure = next((w for w in wheels if PURE_WHEEL.search(w["filename"])), None)
-    pick = pure or max(wheels, key=lambda w: w.get("size") or 0, default=None) or (files[0] if files else {})
+    pick = (
+        pure
+        or max(wheels, key=lambda w: w.get("size") or 0, default=None)
+        or (files[0] if files else {})
+    )
     return {
         "name": name,
         "version": version,
@@ -132,7 +169,16 @@ def format_size(n: int | None) -> str:
 
 def render(rows: Sequence[Mapping]) -> str:
     """A fixed-width table of :func:`project_weight` rows."""
-    head = ["name", "version", "licence", "direct", "transitive", "native", "size", "released"]
+    head = [
+        "name",
+        "version",
+        "licence",
+        "direct",
+        "transitive",
+        "native",
+        "size",
+        "released",
+    ]
     body = []
     for r in rows:
         if "error" in r:
@@ -140,9 +186,22 @@ def render(rows: Sequence[Mapping]) -> str:
             continue
         trans = "not measured" if r["transitive"] is None else str(len(r["transitive"]))
         native = "sdist only" if r["native"] is None else "YES" if r["native"] else "no"
-        body.append([r["name"], r["version"] or "?", r["licence"], str(len(r["direct"])), trans, native, format_size(r["size_bytes"]), r["released"] or "?"])
+        body.append(
+            [
+                r["name"],
+                r["version"] or "?",
+                r["licence"],
+                str(len(r["direct"])),
+                trans,
+                native,
+                format_size(r["size_bytes"]),
+                r["released"] or "?",
+            ]
+        )
     widths = [max(len(str(x)) for x in col) for col in zip(head, *body)]
-    line = lambda cells: "  ".join(str(c).ljust(w) for c, w in zip(cells, widths)).rstrip()  # noqa: E731
+    line = lambda cells: "  ".join(
+        str(c).ljust(w) for c, w in zip(cells, widths)
+    ).rstrip()  # noqa: E731
     return "\n".join([line(head), *map(line, body)])
 
 
@@ -151,7 +210,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("names", nargs="+")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    rows = [project_weight(n, fetch=pypi_project_json, resolve=uv_resolve) for n in a.names]
+    rows = [
+        project_weight(n, fetch=pypi_project_json, resolve=uv_resolve) for n in a.names
+    ]
     print(json.dumps(rows, indent=2) if a.json else render(rows))
     return 1 if any("error" in r for r in rows) else 0
 
