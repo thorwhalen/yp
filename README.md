@@ -46,6 +46,18 @@ If you don't want all projects of PyPI to be the collection you're working with,
 
 You can do a lot more by simply using the tools of `dol` to change the mapping you want to work with in all kinds of ways!
 
+## What would depending on a project weigh?
+
+`yp.project_weight(name)` reads the registry (never memory) and reports the licence, the direct requirements, the transitive set (resolved with `uv pip compile`; `None`, shown as "not measured", when it cannot be resolved -- never 0), whether it needs a native build (`True` only platform wheels, `False` a pure wheel, `None` sdist only), the wheel size and the latest upload date. `fetch=` and `resolve=` are injectable, so tests need no network.
+
+```python
+>>> from yp import project_weight  # doctest: +SKIP
+>>> project_weight("httpx")["licence"]  # doctest: +SKIP
+'BSD-3-Clause'
+```
+
+From a shell: `python -m yp.weight httpx requests` (a table) or `--json`.
+
 # Extras
 
 `yp` ships a cached list of every PyPI project name (`yp/data/pkg_list.tsv.gz`), so name lookups are instant and offline. The cache is loaded lazily -- the first lookup pays for it, `import yp` does not.
