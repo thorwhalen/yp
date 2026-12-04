@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="pink" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>yp.weight - yp</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="For AI agents" href="../ai-agents.html" /><link rel="prev" title="yp.util" href="yp.util.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d88b86f9" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="yp.weight"/>
+    <meta name="twitter:card" content="summary"/>
+  
+<link rel="alternate" type="text/markdown" href="yp.weight.html.md">
+<link rel="describedby" href="../llms.txt" type="text/markdown">
+</head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>yp</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/thorwhalen/yp" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="yp.html">yp</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="yp.base.html">yp.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="yp.deps.html">yp.deps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="yp.tools.html">yp.tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="yp.util.html">yp.util</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">yp.weight</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ai-agents.html">For AI agents</a></li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#yp.weight.PURE_WHEEL"><code class="docutils literal notranslate"><span class="pre">PURE_WHEEL</span></code></a></li>
+<li><a class="reference internal" href="#yp.weight.project_weight"><code class="docutils literal notranslate"><span class="pre">project_weight()</span></code></a></li>
+<li><a class="reference internal" href="#yp.weight.pypi_licence"><code class="docutils literal notranslate"><span class="pre">pypi_licence()</span></code></a></li>
+<li><a class="reference internal" href="#yp.weight.render"><code class="docutils literal notranslate"><span class="pre">render()</span></code></a></li>
+<li><a class="reference internal" href="#yp.weight.uv_resolve"><code class="docutils literal notranslate"><span class="pre">uv_resolve()</span></code></a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">yp</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../api.html"><span itemprop="name">API reference</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="yp.html"><span itemprop="name">yp</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="3" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">yp.weight</strong>
+        <meta itemprop="position" content="4" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue dark-code" role="main">
+          <section id="module-yp.weight">
+<span id="yp-weight"></span><h1>yp.weight<a class="headerlink" href="#module-yp.weight" title="Link to this heading">#</a></h1>
+<p>What depending on a PyPI project would weigh: licence, dependencies, native builds, size, last release.</p>
+<p>The answers come from the registry, never from memory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">yp.weight</span><span class="w"> </span><span class="kn">import</span> <span class="n">project_weight</span>
+</span><span data-line="2"><span class="gp">&gt;&gt;&gt; </span><span class="n">project_weight</span><span class="p">(</span><span class="s2">"httpx"</span><span class="p">)[</span><span class="s2">"licence"</span><span class="p">]</span>
+</span><span data-line="3"><span class="go">'BSD-3-Clause'</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="go">python -m yp.weight httpx requests        # a table</span>
+</span><span data-line="6"><span class="go">python -m yp.weight --json httpx          # JSON</span>
+</span></pre></div>
+</div>
+<p>The JSON API gives the licence, the direct requirements (those without an <code class="docutils literal notranslate"><span class="pre">extra</span></code>
+marker), the files of the latest release (a wheel other than a pure <code class="docutils literal notranslate"><span class="pre">none-any</span></code> one, or
+no wheel at all, means a native build; of this package only, not of its dependencies) and
+their upload date. <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">compile</span></code> resolves the transitive set; it is left <code class="docutils literal notranslate"><span class="pre">None</span></code>
+(“not measured”) when <code class="docutils literal notranslate"><span class="pre">uv</span></code> is missing, the resolution fails or yields nothing usable –
+never 0. The fetcher and the resolver are injectable, so tests need no network.</p>
+<p>Exit code of the CLI is 1 when any name could not be measured at all.</p>
+<p class="rubric">Module Attributes</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#yp.weight.PURE_WHEEL" title="yp.weight.PURE_WHEEL"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PURE_WHEEL</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-none-any.whl</span></code> (<code class="docutils literal notranslate"><span class="pre">py3-none-any</span></code>, <code class="docutils literal notranslate"><span class="pre">py2.py3-none-any</span></code>...).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">format_size</span></code>(n)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code>([argv])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#yp.weight.project_weight" title="yp.weight.project_weight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">project_weight</span></code></a>(name, *[, fetch, resolve])</p></td>
+<td><p>What depending on PyPI project <code class="docutils literal notranslate"><span class="pre">name</span></code> would weigh.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#yp.weight.pypi_licence" title="yp.weight.pypi_licence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pypi_licence</span></code></a>(info)</p></td>
+<td><p>The licence as the metadata states it: SPDX expression, else a short licence field, else classifiers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#yp.weight.render" title="yp.weight.render"><code class="xref py py-obj docutils literal notranslate"><span class="pre">render</span></code></a>(rows)</p></td>
+<td><p>A fixed-width table of <a class="reference internal" href="#yp.weight.project_weight" title="yp.weight.project_weight"><code class="xref py py-func docutils literal notranslate"><span class="pre">project_weight()</span></code></a> rows.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#yp.weight.uv_resolve" title="yp.weight.uv_resolve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">uv_resolve</span></code></a>(requirement, *[, timeout])</p></td>
+<td><p>Names in the resolved set of <code class="docutils literal notranslate"><span class="pre">requirement</span></code> (<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">compile</span></code>), or None.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py data">
+<dt class="sig sig-object py" id="yp.weight.PURE_WHEEL">
+<span class="sig-prename descclassname"><span class="pre">yp.weight.</span></span><span class="sig-name descname"><span class="pre">PURE_WHEEL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">re.compile('-none-any\\.whl$')</span></span><a class="headerlink" href="#yp.weight.PURE_WHEEL" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">-none-any.whl</span></code> (<code class="docutils literal notranslate"><span class="pre">py3-none-any</span></code>, <code class="docutils literal notranslate"><span class="pre">py2.py3-none-any</span></code>…).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A wheel with no platform tag</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="yp.weight.project_weight">
+<span class="sig-prename descclassname"><span class="pre">yp.weight.</span></span><span class="sig-name descname"><span class="pre">project_weight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fetch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">pypi_project_json&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolve</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">uv_resolve&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/yp/weight.html#project_weight"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#yp.weight.project_weight" title="Link to this definition">#</a></dt>
+<dd><p>What depending on PyPI project <code class="docutils literal notranslate"><span class="pre">name</span></code> would weigh.</p>
+<p>Keys: <code class="docutils literal notranslate"><span class="pre">name</span></code> (as given), <code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">licence</span></code>, <code class="docutils literal notranslate"><span class="pre">direct</span></code> (canonical names),
+<code class="docutils literal notranslate"><span class="pre">transitive</span></code> (canonical names, <code class="docutils literal notranslate"><span class="pre">None</span></code> when not measured), <code class="docutils literal notranslate"><span class="pre">native</span></code> (<code class="docutils literal notranslate"><span class="pre">True</span></code>: only
+platform wheels; <code class="docutils literal notranslate"><span class="pre">False</span></code>: a pure wheel exists; <code class="docutils literal notranslate"><span class="pre">None</span></code>: no wheel, sdist only),
+<code class="docutils literal notranslate"><span class="pre">size_bytes</span></code> (of the pure wheel, else the largest wheel, else the first file),
+<code class="docutils literal notranslate"><span class="pre">released</span></code> (date of the latest upload), <code class="docutils literal notranslate"><span class="pre">requires_python</span></code>. On failure, a row with <code class="docutils literal notranslate"><span class="pre">error</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="yp.weight.pypi_licence">
+<span class="sig-prename descclassname"><span class="pre">yp.weight.</span></span><span class="sig-name descname"><span class="pre">pypi_licence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">info</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/yp/weight.html#pypi_licence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#yp.weight.pypi_licence" title="Link to this definition">#</a></dt>
+<dd><p>The licence as the metadata states it: SPDX expression, else a short licence field, else classifiers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="yp.weight.render">
+<span class="sig-prename descclassname"><span class="pre">yp.weight.</span></span><span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/yp/weight.html#render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#yp.weight.render" title="Link to this definition">#</a></dt>
+<dd><p>A fixed-width table of <a class="reference internal" href="#yp.weight.project_weight" title="yp.weight.project_weight"><code class="xref py py-func docutils literal notranslate"><span class="pre">project_weight()</span></code></a> rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="yp.weight.uv_resolve">
+<span class="sig-prename descclassname"><span class="pre">yp.weight.</span></span><span class="sig-name descname"><span class="pre">uv_resolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">requirement</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">120.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/yp/weight.html#uv_resolve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#yp.weight.uv_resolve" title="Link to this definition">#</a></dt>
+<dd><p>Names in the resolved set of <code class="docutils literal notranslate"><span class="pre">requirement</span></code> (<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">compile</span></code>), or None.</p>
+<p>Runs without the user’s uv config and <code class="docutils literal notranslate"><span class="pre">UV_CONSTRAINT</span></code>, so local pins don’t skew the answer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="yp.util.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">yp.util</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="../ai-agents.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">For AI agents</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright">
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/thorwhalen/yp" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=63b572e7"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fd10adb8"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>

@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-23T05:54:23Z",
+  "built_at": "2026-12-04T20:23:19Z",
   "package": {
     "name": "yp",
-    "version": "0.0.16",
+    "version": "0.0.17",
     "display_name": "yp",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "c18aa19a43f6017078c0d30a922079748ad765c8",
-    "short_commit": "c18aa19",
+    "commit": "8c47deacbddfbafceb792887d555a19f66df44d1",
+    "short_commit": "8c47dea",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/yp",
-    "commit_url": "https://github.com/thorwhalen/yp/commit/c18aa19a43f6017078c0d30a922079748ad765c8",
+    "commit_url": "https://github.com/thorwhalen/yp/commit/8c47deacbddfbafceb792887d555a19f66df44d1",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/yp",
-    "sha": "c18aa19a43f6017078c0d30a922079748ad765c8",
+    "sha": "8c47deacbddfbafceb792887d555a19f66df44d1",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45120513608",
-    "run_url": "https://github.com/thorwhalen/yp/actions/runs/45120513608",
+    "run_id": "47417802807",
+    "run_url": "https://github.com/thorwhalen/yp/actions/runs/47417802807",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -55,21 +55,19 @@
     "docs_dir": "docsrc"
   },
   "site": {
-    "modules_documented": 5,
-    "objects_documented": 28
+    "modules_documented": 6,
+    "objects_documented": 33
   },
   "pypi": {
     "checked": true,
     "latest": "0.0.17",
-    "relation": "behind",
+    "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/yp && cd yp\ngit checkout c18aa19a43f6017078c0d30a922079748ad765c8\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/yp && cd yp\ngit checkout 8c47deacbddfbafceb792887d555a19f66df44d1\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": false,
-    "notes": [
-      "The documented version (0.0.16) is behind the latest release on PyPI (0.0.17): `pip install yp` gives newer code than these docs describe."
-    ]
+    "aligned": true,
+    "notes": []
   }
 }

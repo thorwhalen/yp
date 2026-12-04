@@ -2,18 +2,16 @@
 
 # About this build
 
-This documentation was built on **2026-11-23 05:54 UTC** from commit <a href="https://github.com/thorwhalen/yp/commit/c18aa19a43f6017078c0d30a922079748ad765c8"><code>c18aa19</code></a> on branch <code>master</code>, for **yp 0.0.16** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-04 20:23 UTC** from commit <a href="https://github.com/thorwhalen/yp/commit/8c47deacbddfbafceb792887d555a19f66df44d1"><code>8c47dea</code></a> on branch <code>master</code>, for **yp 0.0.17** (from <code>pyproject.toml</code>).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.0.16) is behind the latest release on PyPI (0.0.17): `pip install yp` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/yp/commit/c18aa19a43f6017078c0d30a922079748ad765c8"><code>c18aa19a43f6017078c0d30a922079748ad765c8</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/yp/commit/8c47deacbddfbafceb792887d555a19f66df44d1"><code>8c47deacbddfbafceb792887d555a19f66df44d1</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -24,15 +22,15 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/yp</code>                                                                 |
-| Run          | <a href="https://github.com/thorwhalen/yp/actions/runs/45120513608">45120513608</a>        |
+| Run          | <a href="https://github.com/thorwhalen/yp/actions/runs/47417802807">47417802807</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>c18aa19a43f6017078c0d30a922079748ad765c8</code> (in the history of the built commit) |
+| Event commit | <code>8c47deacbddfbafceb792887d555a19f66df44d1</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.23  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -51,14 +49,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/yp/0.0.17/">0.0.17</a>, newer than the documented version (0.0.16).
+Latest release: <a href="https://pypi.org/project/yp/0.0.17/">0.0.17</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/yp && cd yp
-git checkout c18aa19a43f6017078c0d30a922079748ad765c8
-pip install "epythet==0.2.23"
+git checkout 8c47deacbddfbafceb792887d555a19f66df44d1
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

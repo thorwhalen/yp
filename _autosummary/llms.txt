@@ -10,6 +10,7 @@
 - [yp.deps](yp.deps.html.md): Tools for getting dependencies info.
 - [yp.tools](yp.tools.html.md): A medley of yp-derived tools for working with pypi
 - [yp.util](yp.util.html.md): Utils for yp
+- [yp.weight](yp.weight.html.md): What depending on a PyPI project would weigh: licence, dependencies, native builds, size, last relea...
 
 ## Optional
 

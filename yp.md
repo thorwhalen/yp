@@ -1,4 +1,4 @@
-> built 2026-11-23 05:54 UTC from c18aa19 (master) · yp 0.0.16. Details: build_info.json
+> built 2026-12-04 20:23 UTC from 8c47dea (master) · yp 0.0.17. Details: build_info.json
 
 # index.html.md
 
@@ -51,6 +51,18 @@ If you don’t want all projects of PyPI to be the collection you’re working w
 ```
 
 You can do a lot more by simply using the tools of `dol` to change the mapping you want to work with in all kinds of ways!
+
+## What would depending on a project weigh?
+
+`yp.project_weight(name)` reads the registry (never memory) and reports the licence, the direct requirements, the transitive set (resolved with `uv pip compile`; `None`, shown as “not measured”, when it cannot be resolved – never 0), whether it needs a native build (`True` only platform wheels, `False` a pure wheel, `None` sdist only), the wheel size and the latest upload date. `fetch=` and `resolve=` are injectable, so tests need no network.
+
+```python
+>>> from yp import project_weight
+>>> project_weight("httpx")["licence"]
+'BSD-3-Clause'
+```
+
+From a shell: `python -m yp.weight httpx requests` (a table) or `--json`.
 
 # Extras
 
@@ -533,11 +545,12 @@ A mapping view of pypi
 
 ### Modules
 
-| [`base`](_autosummary/yp.base.html.md#module-yp.base)   | Base functionality of yp                           |
-|------------------------------------------------------------------------|----------------------------------------------------|
-| [`deps`](_autosummary/yp.deps.html.md#module-yp.deps)   | Tools for getting dependencies info.               |
-| [`tools`](_autosummary/yp.tools.html.md#module-yp.tools) | A medley of yp-derived tools for working with pypi |
-| [`util`](_autosummary/yp.util.html.md#module-yp.util)   | Utils for yp                                       |
+| [`base`](_autosummary/yp.base.html.md#module-yp.base)     | Base functionality of yp                                                                                |
+|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| [`deps`](_autosummary/yp.deps.html.md#module-yp.deps)     | Tools for getting dependencies info.                                                                    |
+| [`tools`](_autosummary/yp.tools.html.md#module-yp.tools)   | A medley of yp-derived tools for working with pypi                                                      |
+| [`util`](_autosummary/yp.util.html.md#module-yp.util)     | Utils for yp                                                                                            |
+| [`weight`](_autosummary/yp.weight.html.md#module-yp.weight) | What depending on a PyPI project would weigh: licence, dependencies, native builds, size, last release. |
 
 
 # _autosummary/yp.tools.html.md
@@ -589,24 +602,107 @@ Utils for yp
 | `ppath`([path])   |    |
 
 
+# _autosummary/yp.weight.html.md
+
+# yp.weight
+
+What depending on a PyPI project would weigh: licence, dependencies, native builds, size, last release.
+
+The answers come from the registry, never from memory:
+
+```default
+>>> from yp.weight import project_weight
+>>> project_weight("httpx")["licence"]
+'BSD-3-Clause'
+
+python -m yp.weight httpx requests        # a table
+python -m yp.weight --json httpx          # JSON
+```
+
+The JSON API gives the licence, the direct requirements (those without an `extra`
+marker), the files of the latest release (a wheel other than a pure `none-any` one, or
+no wheel at all, means a native build; of this package only, not of its dependencies) and
+their upload date. `uv pip compile` resolves the transitive set; it is left `None`
+(“not measured”) when `uv` is missing, the resolution fails or yields nothing usable –
+never 0. The fetcher and the resolver are injectable, so tests need no network.
+
+Exit code of the CLI is 1 when any name could not be measured at all.
+
+### Module Attributes
+
+| [`PURE_WHEEL`](_autosummary/yp.weight.html.md#yp.weight.PURE_WHEEL)   | `-none-any.whl` (`py3-none-any`, `py2.py3-none-any`...).   |
+|---------------------------------------------------------------|------------------------------------------------------------|
+
+### Functions
+
+| `format_size`(n)                                                                            |                                                                                                       |
+|---------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| `main`([argv])                                                                              |                                                                                                       |
+| [`project_weight`](_autosummary/yp.weight.html.md#yp.weight.project_weight)(name, \*[, fetch, resolve]) | What depending on PyPI project `name` would weigh.                                                    |
+| [`pypi_licence`](_autosummary/yp.weight.html.md#yp.weight.pypi_licence)(info)                         | The licence as the metadata states it: SPDX expression, else a short licence field, else classifiers. |
+| [`render`](_autosummary/yp.weight.html.md#yp.weight.render)(rows)                               | A fixed-width table of [`project_weight()`](_autosummary/yp.weight.html.md#yp.weight.project_weight) rows.        |
+| [`uv_resolve`](_autosummary/yp.weight.html.md#yp.weight.uv_resolve)(requirement, \*[, timeout])     | Names in the resolved set of `requirement` (`uv pip compile`), or None.                               |
+
+### yp.weight.PURE_WHEEL *= re.compile('-none-any\\\\.whl$')*
+
+`-none-any.whl` (`py3-none-any`, `py2.py3-none-any`…).
+
+* **Type:**
+  A wheel with no platform tag
+
+### yp.weight.project_weight(name, \*, fetch=<function pypi_project_json>, resolve=<function uv_resolve>)
+
+What depending on PyPI project `name` would weigh.
+
+Keys: `name` (as given), `version`, `licence`, `direct` (canonical names),
+`transitive` (canonical names, `None` when not measured), `native` (`True`: only
+platform wheels; `False`: a pure wheel exists; `None`: no wheel, sdist only),
+`size_bytes` (of the pure wheel, else the largest wheel, else the first file),
+`released` (date of the latest upload), `requires_python`. On failure, a row with `error`.
+
+* **Return type:**
+  [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
+
+### yp.weight.pypi_licence(info)
+
+The licence as the metadata states it: SPDX expression, else a short licence field, else classifiers.
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
+### yp.weight.render(rows)
+
+A fixed-width table of [`project_weight()`](_autosummary/yp.weight.html.md#yp.weight.project_weight) rows.
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
+### yp.weight.uv_resolve(requirement, , timeout=120.0)
+
+Names in the resolved set of `requirement` (`uv pip compile`), or None.
+
+Runs without the user’s uv config and `UV_CONSTRAINT`, so local pins don’t skew the answer.
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
+
 # about-this-build.html.md
 
 <!-- generated by epythet -->
 
 # About this build
 
-This documentation was built on **2026-11-23 05:54 UTC** from commit <a href="https://github.com/thorwhalen/yp/commit/c18aa19a43f6017078c0d30a922079748ad765c8"><code>c18aa19</code></a> on branch <code>master</code>, for **yp 0.0.16** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-04 20:23 UTC** from commit <a href="https://github.com/thorwhalen/yp/commit/8c47deacbddfbafceb792887d555a19f66df44d1"><code>8c47dea</code></a> on branch <code>master</code>, for **yp 0.0.17** (from <code>pyproject.toml</code>).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.0.16) is behind the latest release on PyPI (0.0.17): `pip install yp` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/yp/commit/c18aa19a43f6017078c0d30a922079748ad765c8"><code>c18aa19a43f6017078c0d30a922079748ad765c8</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/yp/commit/8c47deacbddfbafceb792887d555a19f66df44d1"><code>8c47deacbddfbafceb792887d555a19f66df44d1</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -617,15 +713,15 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/yp</code>                                                                 |
-| Run          | <a href="https://github.com/thorwhalen/yp/actions/runs/45120513608">45120513608</a>        |
+| Run          | <a href="https://github.com/thorwhalen/yp/actions/runs/47417802807">47417802807</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>c18aa19a43f6017078c0d30a922079748ad765c8</code> (in the history of the built commit) |
+| Event commit | <code>8c47deacbddfbafceb792887d555a19f66df44d1</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.23  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -644,14 +740,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/yp/0.0.17/">0.0.17</a>, newer than the documented version (0.0.16).
+Latest release: <a href="https://pypi.org/project/yp/0.0.17/">0.0.17</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/yp && cd yp
-git checkout c18aa19a43f6017078c0d30a922079748ad765c8
-pip install "epythet==0.2.23"
+git checkout 8c47deacbddfbafceb792887d555a19f66df44d1
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

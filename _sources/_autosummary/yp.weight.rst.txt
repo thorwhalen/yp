@@ -1,0 +1,23 @@
+yp.weight
+=========
+
+.. automodule:: yp.weight
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      PURE_WHEEL
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      format_size
+      main
+      project_weight
+      pypi_licence
+      render
+      uv_resolve
+   
