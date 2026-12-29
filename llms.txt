@@ -2,19 +2,18 @@
 
 > A mapping view to pypi projects
 
-
 ## Pages
 
-- [yp](index.html.md): A mapping view to PyPI projects: look up any project’s info by name with &#96;p&#91;'numpy'&#93;&#96;, list all proj...
-- [API reference](api.html.md): | &#96;yp&#96;   | A mapping view of pypi   |
+- [yp](index.html.md): A mapping view to PyPI projects: look up any project’s info by name with p&#91;'numpy'&#93;, list all projec...
+- [API reference](api.html.md): | yp | A mapping view of pypi |
 - [yp](_autosummary/yp.html.md): A mapping view of pypi
 - [yp.base](_autosummary/yp.base.html.md): Base functionality of yp
 - [yp.deps](_autosummary/yp.deps.html.md): Tools for getting dependencies info.
 - [yp.tools](_autosummary/yp.tools.html.md): A medley of yp-derived tools for working with pypi
 - [yp.util](_autosummary/yp.util.html.md): Utils for yp
 - [yp.weight](_autosummary/yp.weight.html.md): What depending on a PyPI project would weigh: licence, dependencies, native builds, size, last relea...
-- [For AI agents](ai-agents.html.md): &#96;yp&#96; ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-04 20:23 UTC&#42;&#42; from commit &lt;a href="https://github.com/tho...
+- [For AI agents](ai-agents.html.md): yp ships artifacts for coding agents alongside its code. This page lists
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-29 00:27 UTC from commit 8f61c6d on branch master, for yp 0....
 
 ## Optional
 

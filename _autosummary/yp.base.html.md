@@ -90,7 +90,7 @@ equivalent pickle, and avoids unpickling data at import time.
 * **Type:**
   Canonical cache file
 
-### *class* yp.base.Pypi(, info_extractor=None, proj_names=None, user=None, strict_getitem=False)
+### *class* yp.base.Pypi(`*`, info_extractor=None, proj_names=None, user=None, strict_getitem=False)
 
 Bases: `KvReader`
 
@@ -209,14 +209,14 @@ Seed copy shipped inside the installed distribution (read-only in most installs)
 
 Where `refresh_saved_pkg_name_stub` writes; takes precedence when it exists.
 
-### yp.base.pypi_project_json(name, , timeout=30)
+### yp.base.pypi_project_json(name, `*`, timeout=30)
 
 The JSON API document of PyPI project `name`.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### yp.base.refresh_saved_pkg_name_stub(verbose=True, , save_to=None, write_text_file=True)
+### yp.base.refresh_saved_pkg_name_stub(verbose=True, `*`, save_to=None, write_text_file=True)
 
 Update the `{pkg_name: pkg_stub}` stored data with a fresh call to
 `get_updated_pkg_name_stub`.
@@ -260,7 +260,7 @@ them: written without details, by an older version, or after a failed fetch.
 ['href', 'name', 'role']
 ```
 
-### yp.base.xmlrpc_user_packages(user, , timeout=30)
+### yp.base.xmlrpc_user_packages(user, `*`, timeout=30)
 
 `[(role, name), ...]` for the projects `user` owns or maintains on PyPI.
 

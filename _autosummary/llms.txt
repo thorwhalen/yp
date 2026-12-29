@@ -2,7 +2,6 @@
 
 > A mapping view to pypi projects
 
-
 ## Pages in this subsection
 
 - [yp](yp.html.md): A mapping view of pypi

@@ -71,7 +71,7 @@ A fixed-width table of [`project_weight()`](#yp.weight.project_weight) rows.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### yp.weight.uv_resolve(requirement, , timeout=120.0)
+### yp.weight.uv_resolve(requirement, `*`, timeout=120.0)
 
 Names in the resolved set of `requirement` (`uv pip compile`), or None.
 

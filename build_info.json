@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-04T20:23:19Z",
+  "built_at": "2026-12-29T00:27:31Z",
   "package": {
     "name": "yp",
-    "version": "0.0.17",
+    "version": "0.0.18",
     "display_name": "yp",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "8c47deacbddfbafceb792887d555a19f66df44d1",
-    "short_commit": "8c47dea",
+    "commit": "8f61c6d06f4b9b8880f7d5bdc32a862faefdd545",
+    "short_commit": "8f61c6d",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/yp",
-    "commit_url": "https://github.com/thorwhalen/yp/commit/8c47deacbddfbafceb792887d555a19f66df44d1",
+    "commit_url": "https://github.com/thorwhalen/yp/commit/8f61c6d06f4b9b8880f7d5bdc32a862faefdd545",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/yp",
-    "sha": "8c47deacbddfbafceb792887d555a19f66df44d1",
+    "sha": "8f61c6d06f4b9b8880f7d5bdc32a862faefdd545",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "47417802807",
-    "run_url": "https://github.com/thorwhalen/yp/actions/runs/47417802807",
+    "run_id": "52416656575",
+    "run_url": "https://github.com/thorwhalen/yp/actions/runs/52416656575",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.26",
+    "epythet": "0.2.36",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,11 +60,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.17",
+    "latest": "0.0.18",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/yp && cd yp\ngit checkout 8c47deacbddfbafceb792887d555a19f66df44d1\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/yp && cd yp\ngit checkout 8f61c6d06f4b9b8880f7d5bdc32a862faefdd545\npip install \"epythet==0.2.36\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

@@ -112,7 +112,7 @@ More involved:
 Recursively build a nested dict of dependencies for `package_key`.
 Each node is { dep_key: {“required_version”:…, “dependencies”: {…}}, … }
 
-### yp.deps.package_dependencies(package_key, format='names', , flat_deps=None, info_by_key=None, include_transitive=True, include_details=False, only_include_problematic_versions=False)
+### yp.deps.package_dependencies(package_key, format='names', `*`, flat_deps=None, info_by_key=None, include_transitive=True, include_details=False, only_include_problematic_versions=False)
 
 Return the dependencies of `package_key` in one of three formats:
 
@@ -139,7 +139,7 @@ When include_details=True, returns a list of dicts instead:
 ['beautifulsoup4', 'soupsieve', 'typing_extensions']
 ```
 
-### yp.deps.package_dependencies_tree(package_name, , return_none_if_package_not_installed=False)
+### yp.deps.package_dependencies_tree(package_name, `*`, return_none_if_package_not_installed=False)
 
 Fetches raw dependency data from pipdeptree for a specific package.
 

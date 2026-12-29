@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-04 20:23 UTC** from commit <a href="https://github.com/thorwhalen/yp/commit/8c47deacbddfbafceb792887d555a19f66df44d1"><code>8c47dea</code></a> on branch <code>master</code>, for **yp 0.0.17** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-29 00:27 UTC** from commit <a href="https://github.com/thorwhalen/yp/commit/8f61c6d06f4b9b8880f7d5bdc32a862faefdd545"><code>8f61c6d</code></a> on branch <code>master</code>, for **yp 0.0.18** (from <code>pyproject.toml</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,7 +15,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/yp/commit/8c47deacbddfbafceb792887d555a19f66df44d1"><code>8c47deacbddfbafceb792887d555a19f66df44d1</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/yp/commit/8f61c6d06f4b9b8880f7d5bdc32a862faefdd545"><code>8f61c6d06f4b9b8880f7d5bdc32a862faefdd545</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -26,15 +26,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>thorwhalen/yp</code> |
-| Run | <a href="https://github.com/thorwhalen/yp/actions/runs/47417802807">47417802807</a> |
+| Run | <a href="https://github.com/thorwhalen/yp/actions/runs/52416656575">52416656575</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>8c47deacbddfbafceb792887d555a19f66df44d1</code> (in the history of the built commit) |
+| Event commit | <code>8f61c6d06f4b9b8880f7d5bdc32a862faefdd545</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.26 |
+| epythet | 0.2.36 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +53,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/yp/0.0.17/">0.0.17</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/yp/0.0.18/">0.0.18</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/yp && cd yp
-git checkout 8c47deacbddfbafceb792887d555a19f66df44d1
-pip install "epythet==0.2.26"
+git checkout 8f61c6d06f4b9b8880f7d5bdc32a862faefdd545
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
