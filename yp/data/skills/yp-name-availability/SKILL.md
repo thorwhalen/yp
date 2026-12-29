@@ -39,6 +39,8 @@ the description is too thin to brainstorm from.
 
 ### 2. Brainstorm candidates (aim wide)
 
+**Names you already hold come first.** If the `short-name-free` skill is installed, run its `check_names.py --list-owned` before brainstorming: it lists names already held on PyPI that can be reused (that skill keeps the one copy of the list).
+
 Generate **20-40** candidate names so that enough survive the filters. Good
 name-generation moves:
 
